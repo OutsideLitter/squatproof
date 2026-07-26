@@ -1,5 +1,5 @@
-from app.analysis.models import FrameSignal
-from app.analysis.repetitions import segment_repetitions
+from squatproof.analysis.models import FrameSignal
+from squatproof.analysis.repetitions import segment_repetitions
 
 
 CONFIG = {
@@ -33,4 +33,3 @@ def test_requires_standing_before_a_rep():
     angles = [100, 110, 130, 151, 160]
     reps = segment_repetitions([signal(i, value) for i, value in enumerate(angles)], 10, CONFIG)
     assert reps == []
-

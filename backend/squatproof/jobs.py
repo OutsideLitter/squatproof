@@ -84,4 +84,3 @@ class JobManager:
 
 
 jobs = JobManager()
-

@@ -61,4 +61,3 @@ def segment_repetitions(
             ready = value >= standing
 
     return reps
-

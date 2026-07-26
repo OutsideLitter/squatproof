@@ -49,11 +49,11 @@ def _phase_for_frame(frame_index: int, reps: List[RepResult], fps: float) -> Tup
         end = int(round(rep.end_time * fps))
         if start <= frame_index <= end:
             if frame_index < bottom:
-                return "下降", rep.number
+                return "Descent", rep.number
             if frame_index == bottom:
-                return "最低点", rep.number
-            return "上升", rep.number
-    return "准备", 0
+                return "Bottom", rep.number
+            return "Ascent", rep.number
+    return "Ready", 0
 
 
 def _draw_frame(

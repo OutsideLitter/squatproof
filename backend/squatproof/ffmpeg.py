@@ -10,4 +10,3 @@ def ffmpeg_executable() -> str:
         return imageio_ffmpeg.get_ffmpeg_exe()
     except Exception as error:
         raise RuntimeError("找不到内置 FFmpeg，请重新安装 SquatProof。") from error
-

@@ -68,4 +68,3 @@ class AnalysisResult:
     summary: List[Observation]
     unavailable: List[str]
     warnings: List[str]
-

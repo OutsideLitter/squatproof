@@ -104,4 +104,3 @@ def build_signal(
         bar_tracking=bar_tracking,
         landmarks=points,
     )
-

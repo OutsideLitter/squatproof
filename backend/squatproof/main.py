@@ -1,7 +1,8 @@
+from contextlib import asynccontextmanager
+import re
 import shutil
 import tempfile
 from pathlib import Path
-import re
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,10 +10,10 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from . import __version__
 from .jobs import jobs
 from .settings import (
     ALLOWED_EXTENSIONS,
-    DATA_DIR,
     FRONTEND_DIST,
     MAX_UPLOAD_BYTES,
 )
@@ -26,7 +27,13 @@ from .storage import (
 )
 
 
-app = FastAPI(title="SquatProof", version="0.1.0")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    cleanup_expired()
+    yield
+
+
+app = FastAPI(title="SquatProof", version=__version__, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -52,11 +59,6 @@ def require_identifier(value: str) -> str:
     if not re.fullmatch(r"[a-f0-9]{32}", value):
         raise HTTPException(400, "无效资源标识。")
     return value
-
-
-@app.on_event("startup")
-def startup() -> None:
-    cleanup_expired()
 
 
 @app.get("/api/health")
@@ -164,7 +166,4 @@ if FRONTEND_DIST.exists():
 
     @app.get("/{path:path}")
     def frontend(path: str) -> FileResponse:
-        requested = FRONTEND_DIST / path
-        if path and requested.is_file():
-            return FileResponse(requested)
         return FileResponse(FRONTEND_DIST / "index.html")

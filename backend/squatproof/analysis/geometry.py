@@ -51,4 +51,3 @@ def coefficient_of_variation(values: Iterable[float]) -> Optional[float]:
         return None
     variance = sum((item - average) ** 2 for item in items) / len(items)
     return math.sqrt(variance) / abs(average)
-

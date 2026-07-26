@@ -1,5 +1,15 @@
 .DS_Store
+.agents/
+.co[d]ex/
 .env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.mp4
+*.mov
+*.webm
 .venv/
 .uv-bootstrap/
 .uv-cache/

@@ -1,5 +1,5 @@
-from app.analysis.evaluator import evaluate
-from app.analysis.models import FrameSignal
+from squatproof.analysis.evaluator import evaluate
+from squatproof.analysis.models import FrameSignal
 
 
 CONFIG = {
@@ -51,4 +51,3 @@ def test_low_confidence_suppresses_form_conclusion():
         "right",
     )
     assert [item.code for item in result.reps[0].observations] == ["low_confidence"]
-

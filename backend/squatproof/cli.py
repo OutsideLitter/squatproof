@@ -9,6 +9,8 @@ import webbrowser
 from pathlib import Path
 from typing import Optional, Sequence
 
+from . import __version__
+
 
 def default_data_directory() -> Path:
     if sys.platform == "win32":
@@ -29,7 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--port", default=8765, type=int, help="监听端口，默认 8765")
     parser.add_argument("--no-browser", action="store_true", help="启动后不自动打开浏览器")
     parser.add_argument("--data-dir", type=Path, help="视频与分析产物的本地保存目录")
-    parser.add_argument("--version", action="version", version="SquatProof 0.1.0")
+    parser.add_argument("--version", action="version", version="SquatProof %s" % __version__)
     return parser
 
 
@@ -67,7 +69,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     print("SquatProof 已启动：%s" % url)
     print("本地数据目录：%s" % data_directory)
     print("按 Ctrl+C 停止服务。")
-    uvicorn.run("app.main:app", host=args.host, port=args.port, log_level="info")
+    uvicorn.run("squatproof.main:app", host=args.host, port=args.port, log_level="info")
 
 
 if __name__ == "__main__":

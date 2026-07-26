@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,12 @@ version = "0.1.0"
 description = "Local-first, evidence-based barbell squat video analysis"
 requires-python = ">=3.10,<3.13"
 readme = "README.md"
-license = { file = "LICENSE" }
-authors = [{ name = "SquatProof contributors" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "OutsideLitter" }]
 keywords = ["fitness", "pose-estimation", "video-analysis", "squat"]
 classifiers = [
   "Development Status :: 3 - Alpha",
-  "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -31,7 +31,13 @@ dependencies = [
 ]
 
 [project.scripts]
-squatproof = "app.cli:main"
+squatproof = "squatproof.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/OutsideLitter/squatproof"
+Repository = "https://github.com/OutsideLitter/squatproof"
+Issues = "https://github.com/OutsideLitter/squatproof/issues"
+Changelog = "https://github.com/OutsideLitter/squatproof/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 package-dir = {"" = "backend"}
@@ -39,10 +45,10 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["backend"]
-include = ["app*"]
+include = ["squatproof*"]
 
 [tool.setuptools.package-data]
-app = ["config/*.yaml", "static/**/*"]
+squatproof = ["config/*.yaml", "static/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["backend/tests"]

@@ -1,6 +1,6 @@
 import numpy as np
 
-from app.analysis.bar_tracker import BarTracker
+from squatproof.analysis.bar_tracker import BarTracker
 
 
 def test_csrt_accepts_browser_float_bounding_box():
@@ -13,4 +13,3 @@ def test_csrt_accepts_browser_float_bounding_box():
     assert tracking is True
     assert center == 150.5 / 320
     assert tracker.current_box == (120, 80, 61, 60)
-

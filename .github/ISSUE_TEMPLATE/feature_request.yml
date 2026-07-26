@@ -1,0 +1,37 @@
+name: Feature request
+description: 建议新的动作、指标或产品能力
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: 这个功能要解决什么具体问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: 描述输入、输出和用户流程
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Area
+      options:
+        - Video input
+        - Pose or tracking
+        - Squat metrics
+        - Report and UI
+        - Installation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or references
+      description: 如涉及动作规则，请提供公开资料或匿名化测试案例

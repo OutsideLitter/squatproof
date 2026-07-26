@@ -58,11 +58,17 @@ export default function App() {
       <nav>
         <button className="brand" onClick={reset}>
           <span className="brand-mark">SP</span>
-          <span>SquatProof</span>
+          <span>SquatProof <sup>Alpha</sup></span>
         </button>
         <div className="nav-meta">
           <span><i /> 本地运行</span>
-          <a href="/api/health" target="_blank" rel="noreferrer">服务状态</a>
+          <a
+            href="https://github.com/OutsideLitter/squatproof"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
         </div>
       </nav>
 

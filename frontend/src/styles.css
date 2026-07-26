@@ -29,6 +29,7 @@ button { color: inherit; }
 nav, main, footer { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
 nav { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { border: 0; background: none; padding: 0; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; cursor: pointer; }
+.brand sup { color: var(--accent); font: 500 8px ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; vertical-align: super; }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--accent); color: #111; font: 700 12px ui-monospace, monospace; transform: skew(-7deg); }
 .nav-meta { display: flex; gap: 28px; font: 500 12px ui-monospace, monospace; text-transform: uppercase; }
 .nav-meta a { color: var(--muted); text-decoration: none; }

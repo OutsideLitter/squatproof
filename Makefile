@@ -1,7 +1,7 @@
 .PHONY: dev-api dev-web test build install run
 
 dev-api:
-	cd backend && uvicorn app.main:app --reload
+	cd backend && uvicorn squatproof.main:app --reload
 
 dev-web:
 	cd frontend && npm run dev

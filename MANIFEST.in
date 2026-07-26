@@ -1,0 +1,12 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include PRIVACY.md
+include SECURITY.md
+include THIRD_PARTY_NOTICES.md
+recursive-include backend/squatproof/config *.yaml
+recursive-include backend/squatproof/static *
+recursive-include frontend *.html *.json *.ts *.tsx *.css
+prune frontend/node_modules
+prune frontend/dist
