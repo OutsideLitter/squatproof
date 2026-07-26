@@ -7,7 +7,6 @@
 *.log
 *.pem
 *.key
-*.mp4
 *.mov
 *.webm
 .venv/
