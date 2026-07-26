@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "squat-proof"
+version = "0.1.0"
+description = "Local-first, evidence-based barbell squat video analysis"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "SquatProof contributors" }]
+keywords = ["fitness", "pose-estimation", "video-analysis", "squat"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "python-multipart>=0.0.12",
+  "numpy>=1.26,<2",
+  "opencv-contrib-python>=4.10,<5",
+  "mediapipe>=0.10.18,<=0.10.21",
+  "PyYAML>=6,<7",
+  "imageio-ffmpeg>=0.5,<1",
+]
+
+[project.scripts]
+squatproof = "app.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["config/*.yaml", "static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-q"

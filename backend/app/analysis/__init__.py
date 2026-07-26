@@ -1,0 +1,2 @@
+"""Deterministic squat analysis primitives."""
+

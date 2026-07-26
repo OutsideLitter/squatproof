@@ -1,0 +1,2 @@
+"""SquatProof backend."""
+
