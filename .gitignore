@@ -24,5 +24,4 @@ frontend/dist/
 frontend/*.tsbuildinfo
 data/
 *.egg-info/
-video/
 build/
