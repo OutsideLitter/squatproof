@@ -25,7 +25,7 @@ dependencies = [
   "python-multipart>=0.0.12",
   "numpy>=1.26,<2",
   "opencv-contrib-python>=4.10,<5",
-  "mediapipe>=0.10.18,<=0.10.21",
+  "mediapipe>=0.10.18,<=1.0.0",
   "PyYAML>=6,<7",
   "imageio-ffmpeg>=0.5,<1",
 ]
